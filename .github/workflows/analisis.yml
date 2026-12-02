@@ -1,0 +1,28 @@
+
+name: Ejecutar analisis Biologia de Sistemas
+
+on:
+  workflow_dispatch:
+
+jobs:
+  analisis:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Descargar proyecto
+        uses: actions/checkout@v4
+
+      - name: Instalar R y librerias
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y r-base-core r-cran-igraph curl
+
+      - name: Ejecutar analisis
+        run: bash code/launch.sh
+
+      - name: Guardar resultados
+        uses: actions/upload-artifact@v4
+        with:
+          name: resultados-biosis
+          path: results/
+          if-no-files-found: error
